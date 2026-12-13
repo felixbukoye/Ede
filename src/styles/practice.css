@@ -1,0 +1,6 @@
+
+/* Small links shared with Home / Review */
+.home-phrasebook-link { display: inline-flex; align-items: center; gap: 2px; padding: 4px; margin-left: 8px; color: #8b4daa; background: none; border: 0; font-size: 7px; cursor: pointer; }
+.review-audio-control { display: flex; justify-content: center; margin-top: 7px; }
+.review-audio-control .phrase-audio-button { background: #fff; border: 1px solid #e9e4ed; }
+@media (max-width: 540px) { .home-phrasebook-link { margin-left: auto; } }

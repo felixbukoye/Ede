@@ -1,0 +1,60 @@
+/*
+ * Ede Design System — design tokens (single source of truth).
+ * Every colour, spacing step, radius, shadow and type style used anywhere
+ * in the app is declared here first.
+ */
+
+:root {
+  /* ---------- Primary colours ---------- */
+  --ede-primary: #b96de8; /* Primary Purple   — primary buttons, active states, highlights */
+  --ede-primary-deep: #9144c7; /* Deep Purple      — pressed states, stronger emphasis */
+  --ede-lavender: #f1e5fa; /* Soft Lavender    — secondary backgrounds, selected cards */
+  --ede-bg: #f5f1fc; /* Lavender Background — app background */
+  --ede-white: #ffffff; /* White            — main cards and surfaces */
+
+  /* ---------- Accent colours ---------- */
+  --ede-sky: #38aeeb; /* Sky Blue   — learning activities, audio, information */
+  --ede-sky-soft: #e1f3fc; /* Soft Blue  — secondary cards */
+  --ede-peach: #ffe8d7; /* Peach      — quizzes, achievements, highlights */
+  --ede-yellow-soft: #fff2c9; /* Soft Yellow — streaks, rewards and reminders */
+  --ede-pink-soft: #fce8f3; /* Soft Pink  — special highlights */
+
+  /* ---------- Neutral colours ---------- */
+  --ede-ink: #202027; /* Primary Text   — headings and important text */
+  --ede-ink-2: #777782; /* Secondary Text — descriptions and supporting text */
+  --ede-ink-3: #a1a1aa; /* Muted Text     — disabled states */
+  --ede-border: #eeeeF2; /* Border         — dividers and card outlines */
+  --ede-surface: #fafafc; /* Surface        — secondary surfaces */
+
+  /* ---------- Semantic colours ---------- */
+  --ede-success: #22a06b; /* correct answers, completed tasks */
+  --ede-warning: #f0a52b; /* reminders, attention */
+  --ede-error: #dc5656; /* errors, validation */
+  --ede-info: #329dd1; /* helpful information */
+
+  /* ---------- Spacing (8px grid) ---------- */
+  --ede-space-xs: 4px;
+  --ede-space-sm: 8px;
+  --ede-space-md: 16px;
+  --ede-space-lg: 24px;
+  --ede-space-xl: 32px;
+  --ede-space-2xl: 40px;
+  --ede-space-3xl: 48px;
+
+  /* ---------- Border radius ---------- */
+  --ede-radius-card: 24px; /* main cards */
+  --ede-radius-card-sm: 20px; /* secondary cards */
+  --ede-radius-btn: 18px; /* buttons */
+  --ede-radius-input: 16px; /* input fields */
+  --ede-radius-chip: 100px; /* chips */
+  --ede-radius-sheet: 28px; /* bottom sheets (top corners) */
+
+  /* ---------- Elevation ---------- */
+  --ede-shadow-card: 0 4px 20px rgba(30, 20, 50, 0.05);
+  --ede-shadow-float: 0 6px 24px rgba(30, 20, 50, 0.08);
+
+  /* ---------- Typography ---------- */
+  --ede-font-heading: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --ede-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --ede-font-lang: 'Noto Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
