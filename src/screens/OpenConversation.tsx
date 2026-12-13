@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, CheckCheck, ChevronRight,
-  Lightbulb, Mic2, Plus, Send, Sparkles, Volume2,
+  Lightbulb, Mic2, Plus, Send, Volume2,
 } from 'lucide-react';
 import { Badge, Button } from '../components/ui';
 import { PhraseAudio, REVIEWED_PHRASE } from './Practice';
@@ -25,8 +25,8 @@ type Props = {
   onExit: () => void;
 };
 
-const starters = ['Let’s talk about my day', 'Help me greet someone', 'I want to practise a little'];
-const reply = 'That sounds like a lovely place to begin. We can take it one little step at a time.';
+const starters = ['Talk about my day', 'Practise a greeting', 'Start practice'];
+const reply = 'Demo reply. Approved conversation script pending.';
 
 export function OpenConversationExperience({ language, level, saved, onSavePhrase, onReviewNow, onExit }: Props) {
   const [route, setRoute] = useState<'chat' | 'words'>('chat');
@@ -98,14 +98,14 @@ export function OpenConversationExperience({ language, level, saved, onSavePhras
 
     {route === 'chat' ? <section className="open-chat-screen">
       <div className="open-chat-heading">
-        <div className="open-chat-title"><div className="open-chat-avatar"><img src={bimpe} alt="Bimpe"/><i/></div><div><span className="conversation-eyebrow">A LITTLE PRACTICE, TOGETHER</span><h1>Chat with Bimpe</h1><p>{language} <i/> {level}</p></div></div>
+        <div className="open-chat-title"><div className="open-chat-avatar"><img src={bimpe} alt="Bimpe"/><i/></div><div><h1>Chat with Bimpe</h1><p>{language} <i/> {level}</p></div></div>
         <button className="end-conversation" onClick={() => { setTyping(false); if (typingTimer.current) window.clearTimeout(typingTimer.current); setRoute('words'); }}>End chat <ArrowRight size={14}/></button>
       </div>
 
-      <div className="conversation-integrity"><Sparkles size={14}/><span>{language === 'Yorùbá' ? 'One reviewed phrase is ready to explore. Other conversation lines are English demo text while the approved script is pending.' : `Reviewed ${language} conversation phrases are not available yet. English demo chat is shown until approved material is added.`}</span></div>
+      <div className="conversation-integrity"><BookOpen size={14}/><span>{language === 'Yorùbá' ? 'One reviewed phrase is available. Other lines are English demo text; no AI is connected.' : `Reviewed ${language} phrases are pending. This is an English-only demo; no AI is connected.`}</span></div>
 
       <div className="conversation-history" ref={scrollRef} aria-label="Conversation history" aria-live="polite">
-        <div className="conversation-day-label">A FRESH LITTLE START</div>
+        <div className="conversation-day-label">DEMO CHAT</div>
         {messages.map((message) => <article key={message.id} className={cn('conversation-message-row', message.from === 'learner' && 'learner-message-row')}>
           {message.from === 'bimpe' && <img className="message-avatar" src={bimpe} alt="Bimpe"/>}
           <div className={cn('conversation-message-stack', message.from === 'learner' && 'learner-message-stack')}>
@@ -119,21 +119,21 @@ export function OpenConversationExperience({ language, level, saved, onSavePhras
             </div>
           </div>
         </article>)}
-        {typing && <div className="conversation-message-row typing-row"><img className="message-avatar" src={bimpe} alt=""/><div className="typing-bubble" aria-label="Bimpe is typing"><span/><span/><span/></div><small>Bimpe is thinking…</small></div>}
+        {typing && <div className="conversation-message-row typing-row"><img className="message-avatar" src={bimpe} alt=""/><div className="typing-bubble" aria-label="Bimpe is typing"><span/><span/><span/></div><small>Preparing demo reply…</small></div>}
       </div>
 
-      {hintOpen && <aside className="conversation-hint" aria-live="polite"><span className="hint-icon"><Lightbulb size={15}/></span><div><strong>A little hint</strong>{hasReviewedWord ? <p><b lang="yo">{REVIEWED_PHRASE.phrase}</b> means “{REVIEWED_PHRASE.meaning}” A simple English reply is always welcome, too.</p> : <p>Try a short reply such as “I’d like to practise a greeting.” A reviewed {language} translation is not available yet.</p>}</div><button onClick={() => setHintOpen(false)} aria-label="Close hint">×</button></aside>}
+      {hintOpen && <aside className="conversation-hint" aria-live="polite"><span className="hint-icon"><Lightbulb size={15}/></span><div><strong>Hint</strong>{hasReviewedWord ? <p><b lang="yo">{REVIEWED_PHRASE.phrase}</b> means “{REVIEWED_PHRASE.meaning}”</p> : <p>Try a short reply such as “I’d like to practise a greeting.” A reviewed {language} translation is not available yet.</p>}</div><button onClick={() => setHintOpen(false)} aria-label="Close hint">×</button></aside>}
 
-      <div className="conversation-starters"><span>YOU COULD START WITH</span><div>{starters.map((starter) => <button key={starter} onClick={() => respond(starter)} disabled={typing}>{starter}<ChevronRight size={13}/></button>)}</div></div>
-      <form className="conversation-composer" onSubmit={submit}><label htmlFor="conversation-input" className="sr-only">Write a message to Bimpe</label><input id="conversation-input" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Write a little message…" disabled={typing || recording}/><button type="button" className={cn('conversation-hint-button', hintOpen && 'hint-button-active')} onClick={() => setHintOpen((open) => !open)} aria-label="Show an English hint" aria-pressed={hintOpen}><Lightbulb size={17}/></button><button type="button" className={cn('conversation-mic-button', recording && 'recording')} onPointerDown={startRecording} onPointerUp={stopRecording} onPointerCancel={stopRecording} onClick={(event) => { if (event.detail === 0) startRecording(); }} aria-label={recording ? 'Stop simulated recording' : 'Hold to speak'} disabled={typing}>{recording ? <span className="recording-bars"><i/><i/><i/></span> : <Mic2 size={18}/>}</button><button type="submit" className="conversation-send-button" aria-label="Send message" disabled={!input.trim() || typing}><Send size={16}/></button></form>
+      <div className="conversation-starters"><span>STARTER PROMPTS</span><div>{starters.map((starter) => <button key={starter} onClick={() => respond(starter)} disabled={typing}>{starter}<ChevronRight size={13}/></button>)}</div></div>
+      <form className="conversation-composer" onSubmit={submit}><label htmlFor="conversation-input" className="sr-only">Write a message to Bimpe</label><input id="conversation-input" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Write a message" disabled={typing || recording}/><button type="button" className={cn('conversation-hint-button', hintOpen && 'hint-button-active')} onClick={() => setHintOpen((open) => !open)} aria-label="Show an English hint" aria-pressed={hintOpen}><Lightbulb size={17}/></button><button type="button" className={cn('conversation-mic-button', recording && 'recording')} onPointerDown={startRecording} onPointerUp={stopRecording} onPointerCancel={stopRecording} onClick={(event) => { if (event.detail === 0) startRecording(); }} aria-label={recording ? 'Stop simulated recording' : 'Hold to speak'} disabled={typing}>{recording ? <span className="recording-bars"><i/><i/><i/></span> : <Mic2 size={18}/>}</button><button type="submit" className="conversation-send-button" aria-label="Send message" disabled={!input.trim() || typing}><Send size={16}/></button></form>
       <div className="conversation-safety-note">Voice is simulated for this demo. No speech is recognised or retained.</div>
     </section> : <section className="new-words-screen">
-      <div className="new-words-heading"><Badge tone="purple" icon={<Sparkles size={12}/>}>CHAT COMPLETE</Badge><div className="new-words-bimpe"><img src={bimpe} alt="Bimpe"/><span>That was lovely, Femi.</span></div><h1>New words,<br/><span>kept close.</span></h1><p>Here’s the reviewed vocabulary from this little conversation.</p></div>
+      <div className="new-words-heading"><Badge tone="purple" icon={<Check size={12}/>}>CHAT COMPLETE</Badge><div className="new-words-bimpe"><img src={bimpe} alt="Bimpe"/><span>Conversation demo complete.</span></div><h1>Reviewed vocabulary</h1></div>
       {hasReviewedWord ? <div className="new-words-list" aria-label="New reviewed vocabulary">{[REVIEWED_PHRASE].map((word, index) => <article className="new-word-card" key={word.id} style={{ animationDelay: `${index * 120}ms` }}><span className="new-word-number">0{index + 1}</span><div className="new-word-main"><span className="new-word-language">{word.language.toUpperCase()} · THANKS</span><strong lang="yo">{word.phrase}</strong><span>{word.meaning}</span></div><PhraseAudio compact/><span className={cn('new-word-save-state', reviewedSaved && 'word-saved')} aria-label={reviewedSaved ? 'Saved to Phrasebook' : 'Not saved'}>{reviewedSaved ? <Check size={15}/> : <Plus size={15}/>}</span></article>)}</div> : <div className="new-words-empty"><BookOpen size={21}/><strong>No reviewed {language} vocabulary yet</strong><p>We’ll show new words here when the approved phrase bank is available. No unreviewed phrases have been added.</p></div>}
-      <div className="new-words-integrity">Only approved phrase-bank entries appear here. English demo chat is not treated as new-language vocabulary.</div>
-      <div className="new-words-actions"><Button onClick={addAll} disabled={!hasReviewedWord || reviewedSaved}><Check size={15}/>{reviewedSaved ? 'All saved to Phrasebook' : 'Add all to Phrasebook'}</Button><Button variant="secondary" onClick={onReviewNow}><BookOpen size={15}/> Review now <ArrowRight size={14}/></Button></div>
+
+      <div className="new-words-actions"><Button onClick={addAll} disabled={!hasReviewedWord || reviewedSaved}><Check size={15}/>{reviewedSaved ? 'Saved to Phrasebook' : 'Save to Phrasebook'}</Button><Button variant="secondary" onClick={onReviewNow}><BookOpen size={15}/> Review now <ArrowRight size={14}/></Button></div>
       <button className="new-words-back-link" onClick={onExit}>Back to home <ChevronRight size={14}/></button>
     </section>}
-    <footer className="conversation-footer"><span><img src={bimpe} alt=""/>One little step at a time, Femi.</span><span>{language} · {level}</span></footer>
+    <footer className="conversation-footer"><span>{language} · {level}</span></footer>
   </div></main>;
 }
